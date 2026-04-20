@@ -1,0 +1,9 @@
+node_modules/
+out/
+.vscode-test/
+*.vsix
+ml-migrator/__pycache__/
+ml-migrator/.venv/
+migrated-workflow-ml.yml
+sample-codefresh.yml
+.DS_Store

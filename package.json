@@ -1,0 +1,94 @@
+{
+  "name": "cf-gh-migrator",
+  "displayName": "Codefresh to GitHub Actions Migrator",
+  "description": "Automate migration from Codefresh to GitHub Actions using AI",
+  "version": "0.0.1",
+  "publisher": "migrator-team",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "migrator",
+        "name": "migrator",
+        "description": "Expert in migrating Codefresh pipelines to GitHub Actions",
+        "commands": [
+          {
+            "name": "audit",
+            "description": "Audit Codefresh pipelines in the workspace"
+          },
+          {
+            "name": "plan",
+            "description": "Generate a migration plan for the detected pipelines"
+          },
+          {
+            "name": "generate",
+            "description": "Generate GitHub Actions workflows"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "migrator.analyzePipeline",
+        "title": "Migrator: Analyze Codefresh Pipeline",
+        "category": "Migration"
+      },
+      {
+        "command": "migrator.openSettings",
+        "title": "Migrator: Open Settings",
+        "category": "Migration"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "migrator-container",
+          "title": "Migrator",
+          "icon": "$(rocket)"
+        }
+      ]
+    },
+    "views": {
+      "migrator-container": [
+        {
+          "id": "migrationExplorer",
+          "name": "Migration Explorer",
+          "type": "tree"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.92.0",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^7.0.2",
+    "@typescript-eslint/parser": "^7.0.2",
+    "eslint": "^8.56.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.3.0",
+    "typescript": "^5.3.3",
+    "@vscode/test-electron": "^2.3.9"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "@types/js-yaml": "^4.0.9"
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "cf_pattern": "git-clone repo revision",
+    "gh_action": "uses: actions/checkout@v4\nwith:\n  repository: {{repo}}\n  ref: {{revision}}",
+    "description": "Standard git checkout"
+  },
+  {
+    "cf_pattern": "build docker image_name dockerfile tag",
+    "gh_action": "uses: docker/build-push-action@v5\nwith:\n  context: .\n  file: {{dockerfile}}\n  push: false\n  tags: {{image_name}}:{{tag}}",
+    "description": "Docker build step"
+  },
+  {
+    "cf_pattern": "push candidate tag registry",
+    "gh_action": "uses: docker/build-push-action@v5\nwith:\n  context: .\n  push: true\n  tags: {{registry}}/{{candidate}}:{{tag}}",
+    "description": "Docker push step"
+  },
+  {
+    "cf_pattern": "freestyle commands image",
+    "gh_action": "run: {{commands}}\ncontainer:\n  image: {{image}}",
+    "description": "Generic freestyle shell execution"
+  },
+  {
+    "cf_pattern": "approval title description",
+    "gh_action": "environment: production\n# Manual approval mapping for: {{title}}",
+    "description": "Human approval gate"
+  }
+]
