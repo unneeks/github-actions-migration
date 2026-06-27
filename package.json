@@ -45,6 +45,11 @@
         "command": "migrator.openSettings",
         "title": "Migrator: Open Settings",
         "category": "Migration"
+      },
+      {
+        "command": "migrator.openMapperRun",
+        "title": "Migrator: Open Mapper Run",
+        "category": "Migration"
       }
     ],
     "viewsContainers": {
@@ -61,6 +66,11 @@
         {
           "id": "migrationExplorer",
           "name": "Migration Explorer",
+          "type": "tree"
+        },
+        {
+          "id": "mapperRunsExplorer",
+          "name": "Mapper Runs",
           "type": "tree"
         }
       ]

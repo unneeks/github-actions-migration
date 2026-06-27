@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import { MigratorChatParticipant } from './chat/participant';
 import { MigrationExplorerProvider } from './views/migrationExplorer';
+import { MapperRunsExplorerProvider } from './views/mapperRunsExplorer';
+import { MapperRunWebviewProvider } from './views/mapperRunWebview';
 
 export function activate(context: vscode.ExtensionContext) {
     console.log('Codefresh to GH Actions Migrator is now active!');
@@ -16,6 +18,9 @@ export function activate(context: vscode.ExtensionContext) {
     const migrationExplorerProvider = new MigrationExplorerProvider(rootPath);
     vscode.window.registerTreeDataProvider('migrationExplorer', migrationExplorerProvider);
 
+    const mapperRunsExplorerProvider = new MapperRunsExplorerProvider(rootPath);
+    vscode.window.registerTreeDataProvider('mapperRunsExplorer', mapperRunsExplorerProvider);
+
     // Register Commands
     context.subscriptions.push(
         vscode.commands.registerCommand('migrator.analyzePipeline', (uri: vscode.Uri) => {
@@ -27,6 +32,10 @@ export function activate(context: vscode.ExtensionContext) {
         }),
         vscode.commands.registerCommand('migrator.refreshExplorer', () => {
             migrationExplorerProvider.refresh();
+            mapperRunsExplorerProvider.refresh();
+        }),
+        vscode.commands.registerCommand('migrator.openMapperRun', (mapFilePath: string) => {
+            MapperRunWebviewProvider.render(context.extensionUri, mapFilePath);
         })
     );
 }
